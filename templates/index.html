@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nihal Majjiga - Class Schedule</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Calibri, 'Trebuchet MS', sans-serif;
+            background-color: #3F3E42;
+            color: #E8E7D5;
+            text-align: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .icon-container {
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #E8E7D5;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            color: #E8E7D5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #E8E7D5;
+        }
+
+        table {
+            width: 75%;
+            border: 3px solid #FF2400;
+            border-collapse: collapse;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            background-color: #4A494D;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #5A595D;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2A292C;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #E8E7D5;
+            font-family: 'Georgia', serif;
+        }
+
+        .time-header {
+            width: 10%;
+        }
+
+        th:not(.time-header) {
+            width: 18%;
+        }
+
+        .time-column {
+            width: 10%;
+            background-color: #2A292C;
+            font-weight: bold;
+            color: #E8E7D5;
+        }
+
+        td:not(.time-column) {
+            width: 18%;
+        }
+
+        .aht-class {
+            background-color: #cb4154;
+            color: white;
+            font-weight: bold;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .uxd-class {
+            background-color: #40e0d0;
+            color: black;
+            font-weight: bold;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .swe-class {
+            background-color: #da70d6;
+            color: white;
+            font-weight: bold;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .csc5201-class {
+            background-color: #0047ab;
+            color: white;
+            font-weight: bold;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .csc4631-class {
+            background-color: #eee600;
+            color: black;
+            font-weight: bold;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .work-cell {
+            background-color: #5A595D;
+            color: #E8E7D5;
+            font-style: italic;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .free-cell {
+            background-color: #8B4513;
+            color: #FFD700;
+            font-style: italic;
+            font-weight: bold;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        tr:nth-child(even) {
+            background-color: #4A494D;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #454448;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #E8E7D5;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px;
+        }
+
+        .color-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            border: 1px solid #5A595D;
+        }
+
+        /* MSOE Link Styling */
+        .msoe-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #FF2400;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            border: 2px solid #e44e53;
+            font-family: Calibri, 'Trebuchet MS', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .msoe-link:hover {
+            background-color: #e44e53;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .msoe-link:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Additional creative styling - gradient hover effects */
+        .aht-class:hover, .uxd-class:hover, .swe-class:hover, 
+        .csc5201-class:hover, .csc4631-class:hover, .free-cell:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        /* Styling for combined cells */
+        td[rowspan="2"] {
+            vertical-align: middle;
+            position: relative;
+        }
+
+        /* LAB indicator styling */
+        td[rowspan="2"] br + .lab-indicator,
+        .lab-text {
+            display: block;
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 5px;
+            color: inherit;
+            opacity: 0.9;
+        }
+
+        /* Special styling for LAB text in different background colors */
+        .csc5201-class .lab-text,
+        .swe-class .lab-text,
+        .csc4631-class .lab-text {
+            color: inherit;
+        }
+
+        /* Adding a subtle indicator for 2-hour classes */
+        .csc5201-class[rowspan="2"]::after,
+        .swe-class[rowspan="2"]::after,
+        .csc4631-class[rowspan="2"]::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 1px;
+        }
+    </style>
+    <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+    <div class="container">
+        <div class="icon-container">
+            <img src="icon.png" alt="Nihal Majjiga Icon" class="icon">
+        </div>
+        <h1>Nihal Majjiga</h1>
+        <h2>Schedule for Fall Semester</h2>
+        <a href="https://www.msoe.edu/" class="msoe-link">MSOE</a>
+        <table>
+            <thead>
+                <tr>
+                    <th class="time-header">Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="time-column">10:00 AM</td>
+                    <td></td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td></td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td class="work-cell">Work - Student AV</td>
+                </tr>
+                <tr>
+                    <td class="time-column">11:00 AM</td>
+                    <td></td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td></td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td class="work-cell">Work - Student AV</td>
+                </tr>
+                <tr>
+                    <td class="time-column">12:00 PM</td>
+                    <td class="aht-class">AHT 2001 001</td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td class="aht-class">AHT 2001 001</td>
+                    <td class="free-cell">FREE HOUR</td>
+                    <td class="aht-class">AHT 2001 001</td>
+                </tr>
+                <tr>
+                    <td class="time-column">1:00 PM</td>
+                    <td class="free-cell">FREE HOUR</td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td class="free-cell">FREE HOUR</td>
+                    <td class="work-cell">Work - Student AV</td>
+                    <td class="work-cell">Work - Student AV</td>
+                </tr>
+                <tr>
+                    <td class="time-column">2:00 PM</td>
+                    <td class="uxd-class">UXD 1020 001</td>
+                    <td class="free-cell">FREE HOUR</td>
+                    <td class="uxd-class">UXD 1020 001</td>
+                    <td class="uxd-class">UXD 1020 001</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="time-column">3:00 PM</td>
+                    <td></td>
+                    <td class="csc4631-class" rowspan="2">CSC 4631 131<br><LAB></td>
+                    <td></td>
+                    <td></td>
+                    <td class="work-cell">Work - Student AV</td>
+                </tr>
+                <tr>
+                    <td class="time-column">4:00 PM</td>
+                    <td class="csc4631-class">CSC 4631 131</td>
+                    <td></td>
+                    <td class="csc4631-class">CSC 4631 131</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="time-column">5:00 PM</td>
+                    <td class="csc5201-class" rowspan="2">CSC 5201 201<br><LAB></td>
+                    <td class="swe-class" rowspan="2">SWE 2511 131<br><LAB></td>
+                    <td class="csc5201-class" rowspan="2">CSC 5201 201<br><LAB></td>
+                    <td class="swe-class" rowspan="2">SWE 2511 131<br><LAB></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="time-column">6:00 PM</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #cb4154;"></div>
+                <span>AHT 2001 001</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #40e0d0;"></div>
+                <span>UXD 1020 001</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #da70d6;"></div>
+                <span>SWE 2511 131</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #0047ab;"></div>
+                <span>CSC 5201 201</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #eee600;"></div>
+                <span>CSC 4631 131</span>
+            </div>
+        </div>
+        
+        <p>Fall Semester Class Schedule</p>
+    </div>
+</body>
+</html>
